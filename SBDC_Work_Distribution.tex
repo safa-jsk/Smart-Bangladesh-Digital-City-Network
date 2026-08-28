@@ -1,0 +1,496 @@
+%=====================================================================
+%  Smart Bangladesh Digital City Network -- Work Distribution
+%  CSE421 Computer Networks, BRAC University
+%
+%  Compile with:  pdflatex SBDC_Work_Distribution.tex  (run twice for the ToC)
+%
+%  EDIT ME: the three \memX / \idX macros just below are the ONLY place
+%  member names and IDs need to be changed. Everything else follows.
+%=====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarks=true]{hyperref}
+
+%------------------------------------------------- %% EDIT: members
+\newcommand{\memA}{Jabir Safa Khandoker}
+\newcommand{\idA}{22201108}
+\newcommand{\memB}{Member Two Full Name}
+\newcommand{\idB}{2XXXXXXX}
+\newcommand{\memC}{Member Three Full Name}
+\newcommand{\idC}{2XXXXXXX}
+
+\definecolor{navy}{RGB}{0,60,110}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape SBDC Network --- Work Distribution}
+\fancyhead[R]{\small CSE421}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist{itemsep=2pt,parsep=0pt,topsep=4pt}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\renewcommand{\arraystretch}{1.2}
+
+\newcommand{\netc}[1]{\texttt{\small #1}}
+\newcommand{\ph}[2]{\multicolumn{4}{@{}l@{}}{%
+  \rule[-1.2ex]{0pt}{4.6ex}\textbf{Phase #1}\quad\small\itshape #2}}
+
+
+%=====================================================================
+\begin{document}
+
+%---------------------------------------------------------------- COVER
+\begin{titlepage}
+\centering
+\vspace*{6mm}
+
+% %% EDIT: uncomment and supply a logo file if your group uses one
+% \includegraphics[width=0.28\textwidth]{bracu_logo.png}\\[10mm]
+
+{\LARGE\scshape BRAC University\par}
+\vspace{5mm}
+{\large Department of Computer Science and Engineering\par}
+
+\vspace{26mm}
+{\color{navy}\rule{\linewidth}{1.2pt}}
+\vspace{8mm}
+
+{\huge\bfseries Smart Bangladesh Digital City Network\par}
+\vspace{6mm}
+{\Large Work Distribution Among Group Members\par}
+
+\vspace{8mm}
+{\color{navy}\rule{\linewidth}{1.2pt}}
+
+\vspace{20mm}
+{\large \textbf{Course Code:} CSE421 \par}
+\vspace{3mm}
+{\large \textbf{Course Name:} Computer Networks \par}
+\vspace{3mm}
+{\large \textbf{Group Number:} Group 01 \par}
+
+\vspace{18mm}
+{\large\bfseries Submitted by\par}
+\vspace{5mm}
+
+\begin{tabular}{@{}p{75mm}p{35mm}@{}}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+\memA & \idA \\
+\memB & \idB \\
+\memC & \idC \\
+\bottomrule
+\end{tabular}
+
+\vfill
+{\large August 2026\par}
+\vspace{4mm}
+\end{titlepage}
+
+%---------------------------------------------------------------- ToC
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%=====================================================================
+\section{Purpose and Method}
+
+This document records how the implementation of the Smart Bangladesh Digital
+City Network was divided among the three members of Group 01.
+
+The project was broken into 63 discrete tasks grouped into nine phases. Each
+task was given a story point value before any work started, using the scale in
+Table~\ref{tab:scale}. Points measure effort, not importance, and were agreed
+by all three members in advance so that the division could be checked
+objectively rather than by impression.
+
+\begin{table}[htbp]
+\centering
+\caption{Story point scale}
+\label{tab:scale}
+\begin{tabular}{@{}clp{78mm}@{}}
+\toprule
+\textbf{Points} & \textbf{Effort} & \textbf{Description} \\
+\midrule
+1 & about 15 minutes    & A single command block on one device, with nothing
+                          to work out. \\
+2 & about 30--40 minutes& Several devices, or one device together with its
+                          verification. \\
+3 & about 60--90 minutes& Requires design thinking, cross-checking, or touches
+                          every department. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The 63 tasks total \textbf{138 story points}, divided into three shares of
+exactly \textbf{46 points} each, or roughly eleven to twelve hours of work per
+member.
+
+\subsection{Basis of the division}
+
+Three rules shaped the split:
+
+\begin{enumerate}[label=\textbf{R\arabic*.}]
+\item \textbf{Each member configures at least one of the four required setups.}
+      The four setups are DHCP, Email, Static Routing and Dynamic Routing.
+      Section~\ref{sec:setups} records which member owns which.
+\item \textbf{Each member owns two routers end to end.} The same person
+      configures a router, verifies it and documents it, so that nobody has to
+      debug another member's half-finished work.
+\item \textbf{Each member carries design, configuration, verification and
+      documentation work.} No member was left with only screenshots, and no
+      member was left with only configuration.
+\end{enumerate}
+
+%=====================================================================
+\section{Ownership of the Four Required Setups}
+\label{sec:setups}
+
+The brief requires every member to configure at least one of DHCP, Email,
+Static Routing or Dynamic Routing. Table~\ref{tab:setups} shows the primary
+assignment. DHCP appears against all three members because the project
+contains three physically separate DHCP mechanisms, each living on a device
+that its owner already configures: the router-based pools on R-SCCC, the
+server-based pools on the DCS server, and the ERU server together with the
+relay configuration.
+
+\begin{table}[htbp]
+\centering
+\caption{Required setups mapped to members}
+\label{tab:setups}
+\small
+\begin{tabular}{@{}p{34mm}p{34mm}p{72mm}@{}}
+\toprule
+\textbf{Required setup} & \textbf{Owner} & \textbf{What that member configures} \\
+\midrule
+Dynamic Routing & \memA &
+RIPv2 on SCCC, TMA and PHD: version 2, \netc{no auto-summary}, the network
+statements, the passive interfaces, the tuned timers, and the
+\netc{redistribute static} command that makes the hybrid design work. \\
+Static Routing & \memB &
+All four static route styles: directly connected routes on DCS, the default
+route on ESC, the floating routes on TMA, and the verification that no fully
+specified route exists anywhere. \\
+Email & \memC &
+Both mail servers, their domains and four user accounts, the four PC mail
+clients, the DNS records that make cross-domain relay possible, and the
+two-way delivery test. \\
+\midrule
+DHCP (router-based) & \memA &
+The three router pools on R-SCCC and the relay configuration on TMA and PHD. \\
+DHCP (server-based) & \memB &
+The DCS server with its two pools, and the ESC relay that feeds the second
+pool. \\
+DHCP (ERU server) & \memC &
+The ERU DHCP server and its pool. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+\textbf{ERU static routes.} \memC{} also configures the nine next-hop static
+routes on R-ERU, because that member owns the ERU router under rule R2. These
+routes were reviewed jointly with \memB{}, since the choice of next hop for the
+TMA LAN is what prevents a routing loop during failover.
+
+\clearpage
+%=====================================================================
+\section{Summary of Responsibilities}
+
+\begin{table}[htbp]
+\centering
+\caption{Responsibility summary}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}p{40mm}p{40mm}p{62mm}@{}}
+\toprule
+\textbf{Member} & \textbf{Area} & \textbf{Routers and devices owned} \\
+\midrule
+\memA \newline \small(\idA) &
+Addressing and dynamic routing &
+R-SCCC, R-PHD; the VLSM plan; the reachability sweep; final quality
+assurance. \\
+\memB \newline \small(\idB) &
+Topology build and static routing &
+R-DCS, R-ESC; all device placement and cabling; the DCS DHCP server; the
+failover demonstration. \\
+\memC \newline \small(\idC) &
+Services and documentation &
+R-TMA, R-ERU; all seven servers; the topology diagram; assembly of the final
+report. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Effort balance}
+\label{tab:balance}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Member} & \textbf{Tasks} & \textbf{Story points} & \textbf{Share} \\
+\midrule
+\memA & 19 & 46 & 33.3\% \\
+\memB & 23 & 46 & 33.3\% \\
+\memC & 21 & 46 & 33.3\% \\
+\midrule
+\textbf{Total} & \textbf{63} & \textbf{138} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+The task counts differ because task sizes differ. \memB{} holds more tasks
+because the topology build phase consists of many small one and two point
+items, while \memA{} holds fewer but heavier design tasks. The point totals
+are identical.
+
+\subsection{Coordination points}
+
+Three moments required all three members to be present:
+
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{After the design phase.} The address table produced by \memA{}
+      was reviewed and signed off by \memB{} and \memC{} before any address was
+      typed into a device, because every later task depends on it.
+\item \textbf{After cabling.} \memB{} handed over a cabled and saved
+      \netc{.pkt} file. From that point only one member edited the file at a
+      time; the others prepared their configurations separately and pasted
+      them in during their own slot.
+\item \textbf{Before the failover demonstration.} The full reachability sweep
+      owned by \memA{} had to pass before \memB{} began the demonstration, since
+      showing failover on a network that was never fully reachable would prove
+      nothing.
+\end{enumerate}
+
+\clearpage
+%=====================================================================
+\section{Detailed Task Breakdown}
+
+Every task carries the member who owns it and its story point value. The
+member codes are:
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Code} & \textbf{Member} \\
+\midrule
+M1 & \memA{} \small(\idA) \\
+M2 & \memB{} \small(\idB) \\
+M3 & \memC{} \small(\idC) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{longtable}{@{}p{10mm}p{104mm}c c@{}}
+\caption{Master task list, 63 tasks and 138 story points}
+\label{tab:tasks}\\
+\toprule
+\textbf{ID} & \textbf{Task} & \textbf{Pts} & \textbf{Member} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\small\itshape Table \thetable{} continued from the previous page}\\
+\toprule
+\textbf{ID} & \textbf{Task} & \textbf{Pts} & \textbf{Member} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r@{}}{\small\itshape continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\ph{0}{Kickoff and ground rules --- 4 points} \\
+T01 & Lock the base network from the first member's student ID and record the derivation rule & 1 & M1 \\
+T02 & Agree the Packet Tracer version, file naming, shared folder and a one-editor-at-a-time rule & 1 & M2 \\
+T03 & Build the requirement traceability checklist, one row per numbered clause of the brief & 2 & M3 \\
+
+\ph{1}{Design on paper --- 16 points} \\
+T04 & VLSM: size and allocate the six department LANs, largest block first & 3 & M1 \\
+T05 & VLSM: allocate the central switch block and the five WAN links & 2 & M1 \\
+T06 & Build the master IP address table for every interface, printer, server and pool & 3 & M1 \\
+T07 & Interface and hardware map: ports, WIC modules and which end of each serial link is DCE & 2 & M2 \\
+T08 & Draw the labelled logical topology with link types and subnets & 3 & M3 \\
+T09 & Write the routing design note including a hop-by-hop failover trace & 3 & M1 \\
+
+\ph{2}{Build the topology in Packet Tracer --- 15 points} \\
+T10 & Place and rename six routers, fit the serial modules with each router powered off & 3 & M2 \\
+T11 & Place and rename the six LAN switches and the central switch & 2 & M2 \\
+T12 & Place and rename twelve PCs, six printers and seven servers & 3 & M2 \\
+T13 & Cable all six LAN segments from router to switch to end devices & 2 & M2 \\
+T14 & Cable the central segment, three routers into the central switch & 1 & M2 \\
+T15 & Cable the five serial links, clicking the DCE router first on each & 2 & M2 \\
+T16 & Label every device and link, colour the backup path, save the baseline file & 2 & M2 \\
+
+\ph{3}{Addressing --- 17 points} \\
+T17 & R-SCCC: hostname, security baseline, three interfaces and the clock rate & 2 & M1 \\
+T18 & R-TMA: hostname, security baseline, four interfaces and the clock rate & 2 & M3 \\
+T19 & R-PHD: hostname, security baseline and three interfaces & 2 & M1 \\
+T20 & R-ESC: hostname, security baseline and two interfaces & 1 & M2 \\
+T21 & R-ERU: hostname, security baseline, three interfaces and the clock rate & 2 & M3 \\
+T22 & R-DCS: hostname, security baseline, four interfaces and two clock rates & 2 & M2 \\
+T23 & Static address, mask, gateway and DNS on all six network printers & 2 & M2 \\
+T24 & Static address, mask, gateway and DNS on all seven servers & 2 & M3 \\
+T25 & Verify every point-to-point link and the central segment by ping; fix any interface still down & 2 & M1 \\
+
+\ph{4}{DHCP --- 13 points} \\
+T26 & R-SCCC: six exclusion ranges and the three router DHCP pools & 3 & M1 \\
+T27 & Relay configuration on R-TMA and R-PHD pointing at the SCCC router & 2 & M1 \\
+T28 & DCS server: enable the service and build the DCS and ESC pools & 3 & M2 \\
+T29 & Relay configuration on R-ESC pointing at the DCS server & 1 & M2 \\
+T30 & ERU server: enable the service and build the ERU pool with the correct mask & 2 & M3 \\
+T31 & Switch all twelve PCs to DHCP and verify each lease in every department & 2 & M2 \\
+
+\ph{5}{Routing --- 23 points} \\
+T32 & RIPv2 on SCCC, TMA and PHD with passive interfaces and tuned timers & 3 & M1 \\
+T33 & R-SCCC: the six next-hop static routes covering the ERU, DCS and ESC side & 3 & M1 \\
+T34 & R-SCCC: redistribute the static routes into RIP and confirm TMA and PHD learn them & 2 & M1 \\
+T35 & R-SCCC: the floating static route to the TMA LAN through ERU at distance 130 & 2 & M1 \\
+T36 & R-ERU: the nine next-hop static routes, four through SCCC and five through DCS & 3 & M3 \\
+T37 & R-DCS: the eight exit-interface static routes, with no next-hop address anywhere & 3 & M2 \\
+T38 & R-ESC: the single default static route toward DCS & 1 & M2 \\
+T39 & R-TMA: the nine floating static routes through DCS at distance 130 & 3 & M2 \\
+T40 & Full reachability sweep from every department to every LAN, printer and server & 3 & M1 \\
+
+\ph{6}{Servers and services --- 17 points} \\
+T41 & DNS server: enable the service and add all eight records, including the bare domains & 3 & M3 \\
+T42 & SCCC web server: enable HTTP and author the smartcity index page & 2 & M3 \\
+T43 & ERU web server: enable HTTP and author the emergency index page & 2 & M3 \\
+T44 & TMA mail server: SMTP and POP3 on, domain set, two user accounts added & 2 & M3 \\
+T45 & ESC mail server: SMTP and POP3 on, domain set, two user accounts added & 2 & M3 \\
+T46 & Configure the four PC mail clients using host names rather than addresses & 2 & M3 \\
+T47 & Cross-domain email test in both directions between TMA and ESC & 2 & M3 \\
+T48 & Browse both websites by domain name from a PC in all six departments & 2 & M3 \\
+
+\ph{7}{Backup routing demonstration --- 9 points} \\
+T49 & Capture the baseline routing tables and the trace before any failure & 2 & M1 \\
+T50 & Trigger the failure by shutting the TMA uplink and record the moment & 2 & M2 \\
+T51 & Prove the takeover: distance 130 routes installed and the four-hop trace through DCS and ERU & 3 & M2 \\
+T52 & Restore the link and confirm RIP reconverges and the static routes go dormant & 2 & M2 \\
+
+\ph{8}{Documentation and submission --- 24 points} \\
+T53 & Write the VLSM calculation section showing the method, not only the results & 3 & M1 \\
+T54 & Write the IP address table section of the report & 2 & M3 \\
+T55 & Export the running configuration of all six routers into the appendix & 2 & M2 \\
+T56 & Screenshot set A: DHCP assignment from the router pool, the server pool and the relay & 2 & M3 \\
+T57 & Screenshot set B: DNS resolution and both websites loading by domain name & 2 & M3 \\
+T58 & Screenshot set C: cross-domain email in both directions & 2 & M3 \\
+T59 & Screenshot set D: the backup route after the primary link failure & 2 & M3 \\
+T60 & Screenshot set E: ping tests between all departments & 2 & M1 \\
+T61 & Assemble the final report with cover, all ten deliverable sections and the appendix & 3 & M3 \\
+T62 & Quality assurance pass against the traceability checklist and fix every gap found & 3 & M1 \\
+T63 & Package the Packet Tracer file and the report, save once more, and submit & 1 & M2 \\
+\end{longtable}
+
+\clearpage
+%=====================================================================
+\section{Verification of the Balance}
+
+Table~\ref{tab:verify} recomputes the totals directly from
+Table~\ref{tab:tasks} as a check that the division is genuinely equal.
+
+\begin{table}[htbp]
+\centering
+\caption{Point totals recomputed by phase and member}
+\label{tab:verify}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Phase} & \textbf{M1} & \textbf{M2} & \textbf{M3} & \textbf{Phase total} \\
+\midrule
+0 --- Kickoff and ground rules      & 1  & 1  & 2  & 4 \\
+1 --- Design on paper               & 11 & 2  & 3  & 16 \\
+2 --- Build the topology            & 0  & 15 & 0  & 15 \\
+3 --- Addressing                    & 6  & 5  & 6  & 17 \\
+4 --- DHCP                          & 5  & 6  & 2  & 13 \\
+5 --- Routing                       & 13 & 7  & 3  & 23 \\
+6 --- Servers and services          & 0  & 0  & 17 & 17 \\
+7 --- Backup routing demonstration  & 2  & 7  & 0  & 9 \\
+8 --- Documentation and submission  & 8  & 3  & 13 & 24 \\
+\midrule
+\textbf{Total} & \textbf{46} & \textbf{46} & \textbf{46} & \textbf{138} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line width=0.4pt]
+\draw[gray!55] (0,0) -- (0,-3.6);
+\foreach \x in {0,2,4,6,8,10}
+  { \draw[gray!30] (\x/10*12,0.15) -- (\x/10*12,-3.6);
+    \node[font=\scriptsize,gray!70,anchor=south] at (\x/10*12,0.15) {\x0}; }
+\node[font=\scriptsize,gray!70,anchor=south] at (12,0.15) {points};
+
+\fill[navy!70]  (0,-0.55) rectangle (5.52,-1.05);
+\fill[navy!45]  (0,-1.75) rectangle (5.52,-2.25);
+\fill[navy!25]  (0,-2.95) rectangle (5.52,-3.45);
+
+\node[anchor=east,font=\small] at (-0.15,-0.8)  {M1};
+\node[anchor=east,font=\small] at (-0.15,-2.0)  {M2};
+\node[anchor=east,font=\small] at (-0.15,-3.2)  {M3};
+
+\node[anchor=west,font=\small\bfseries] at (5.7,-0.8) {46 pts / 19 tasks};
+\node[anchor=west,font=\small\bfseries] at (5.7,-2.0) {46 pts / 23 tasks};
+\node[anchor=west,font=\small\bfseries] at (5.7,-3.2) {46 pts / 21 tasks};
+\end{tikzpicture}
+\caption{Story points per member. The bars are equal by construction.}
+\label{fig:balance}
+\end{figure}
+
+\noindent
+Phases 2 and 6 are deliberately concentrated: the topology build is a single
+continuous activity that is faster with one pair of hands than with three, and
+the seven servers are all configured through the same interface. The
+concentration is compensated in phases 1, 5 and 8, so the totals still come
+out level.
+
+\clearpage
+%=====================================================================
+\section{Declaration}
+
+We confirm that the distribution recorded in this document reflects the work
+actually carried out, and that each member configured at least one of the four
+required setups as recorded in Table~\ref{tab:setups}.
+
+\vspace{14mm}
+
+\begin{center}
+\begin{tabular}{@{}p{50mm}p{28mm}p{44mm}@{}}
+\toprule
+\textbf{Name} & \textbf{Student ID} & \textbf{Signature} \\
+\midrule
+\\[2mm]
+\memA & \idA & \hrulefill \\[6mm]
+\memB & \idB & \hrulefill \\[6mm]
+\memC & \idC & \hrulefill \\[6mm]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{10mm}
+\noindent
+\textbf{Group 01} \quad CSE421 Computer Networks \quad August 2026
+
+\end{document}
